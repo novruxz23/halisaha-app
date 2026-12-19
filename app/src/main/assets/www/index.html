@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>HaliSaha+</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+html{font-size:calc(min(100vw,520px)/85.2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff;color:#0d0d0d;font:500 2.8rem/1.15 "Plus Jakarta Sans",system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100vh;position:relative;background:linear-gradient(#fdfdfd,#f7f7f8);overflow-x:hidden}
+.wm{position:absolute;top:0;right:0;width:45.2rem;opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent),linear-gradient(to left,#000 55%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 55%,transparent),linear-gradient(to left,#000 55%,transparent);mask-composite:intersect}
+.pg{position:relative;padding:calc(env(safe-area-inset-top,0px) + 4rem) 3.8rem calc(22rem + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:2.6rem;font-size:4.8rem;font-weight:800;font-style:italic;letter-spacing:-.2rem}
+.brand img{width:9.4rem;height:9.4rem}.top>img{width:8.8rem;height:8.8rem}
+.ttl{display:flex;justify-content:space-between;align-items:flex-start;margin-top:6rem}
+h1{margin:0;font-size:5.8rem;font-weight:800;letter-spacing:-.25rem;line-height:1.1}
+.sub{margin:1rem 0 0;color:#74777d;font-size:2.7rem}
+.sel{position:relative;background:#fff;border-radius:3.5rem;box-shadow:0 .6rem 2rem rgba(0,0,0,.07);height:7rem;margin-top:.4rem;flex:none}
+.sel select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:500 2.4rem "Plus Jakarta Sans",sans-serif;height:7rem;padding:0 6.4rem 0 2.8rem;max-width:23rem;color:#111;border-radius:3.5rem}
+.sel:after{content:"";position:absolute;right:2.8rem;top:2.4rem;width:1.5rem;height:1.5rem;border:solid #222;border-width:0 .3rem .3rem 0;transform:rotate(45deg);pointer-events:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 2.2rem;margin-top:4.8rem}
+.card{background:#fff;border-radius:3.6rem;box-shadow:0 .8rem 2.6rem rgba(0,0,0,.07);height:17.6rem;display:flex;align-items:center;padding-left:4.4rem;gap:3.2rem}
+.card img{width:12.8rem;height:12.8rem}.card b{display:block;font-size:6.4rem;line-height:1;letter-spacing:-.2rem}.card span{font-size:2.8rem;color:#2b2b2d}
+.sec{display:flex;align-items:center;gap:2.2rem;margin:8.2rem 0 3rem .8rem;font-size:3.8rem;font-weight:800}.sec img{width:4.4rem}
+.row{display:flex;align-items:center;width:100%;border:0;text-align:left;font:inherit;color:inherit;background:#fff;border-radius:4rem;box-shadow:0 .8rem 2.6rem rgba(0,0,0,.06);height:15rem;padding:0 2rem 0 4.4rem;margin-bottom:2.4rem;gap:4.4rem}
+.row>img:first-child{width:12.2rem;height:12.2rem}.row .go{width:8rem;height:8rem;margin-left:auto}
+.row small{display:block;font-size:2.8rem;font-weight:500}.row b{font-size:4.8rem;font-weight:800;letter-spacing:-.15rem}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100vw,520px);height:calc(18.4rem + env(safe-area-inset-bottom,0px));background:#fff;border-radius:4.2rem 4.2rem 0 0;box-shadow:0 -.6rem 3rem rgba(0,0,0,.06);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{background:none;border:0;font:500 2.4rem "Plus Jakarta Sans",sans-serif;color:#8d8f95;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:2.2rem;gap:1.2rem;position:relative}
+nav button img{height:5.6rem;opacity:.42}
+nav button.on{color:#000;font-weight:500}nav button.on img{opacity:1}
+nav button.on:after{content:"";position:absolute;bottom:3.6rem;width:9.4rem;height:.5rem;border-radius:1rem;background:#000}
+.box{background:#fff;border-radius:3.6rem;box-shadow:0 .8rem 2.6rem rgba(0,0,0,.07);padding:3.6rem 4rem;margin-top:2.4rem}
+.box h3{margin:0 0 2rem;font-size:3.4rem}.bar{height:2.6rem;border-radius:1.4rem;background:#e9e9eb;overflow:hidden}.bar i{display:block;height:100%;background:#0d0d0d}
+.kv{display:flex;justify-content:space-between;padding:1.8rem 0;border-top:.2rem solid #eee;font-size:2.8rem}.kv b{font-weight:800}
+.mut{color:#74777d;font-size:2.6rem}.seg{display:flex;gap:2rem;margin-top:2rem}.seg button{flex:1;height:8rem;border-radius:2.4rem;border:.2rem solid #e3e3e6;background:#fff;font:700 2.8rem "Plus Jakarta Sans",sans-serif}.seg button.on{background:#0d0d0d;color:#fff}
+.vwrap{margin-top:3.6rem;border-radius:3.6rem;overflow:hidden;background:#000;box-shadow:0 .8rem 2.6rem rgba(0,0,0,.12)}.vwrap video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.pg>*{animation:fin .7s cubic-bezier(.2,.8,.2,1) both}.pg>:nth-child(2){animation-delay:.08s}.pg>:nth-child(3){animation-delay:.16s}.pg>:nth-child(4){animation-delay:.24s}.pg>:nth-child(5){animation-delay:.32s}.pg>:nth-child(n+6){animation-delay:.4s}
+@keyframes fin{from{opacity:0;transform:translateY(3rem)}}
+#ld{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .45s}
+#ld.on{opacity:1;pointer-events:auto}
+#ld .bw{animation:bn .7s cubic-bezier(.33,0,.66,1) infinite alternate}#ld .bl{display:block;width:16rem;height:16rem;animation:sp 1.5s linear infinite}
+#ld .sd{width:12rem;height:1.8rem;border-radius:50%;background:rgba(0,0,0,.16);margin-top:1.2rem;animation:sh .7s cubic-bezier(.33,0,.66,1) infinite alternate}
+#ld p{margin:6rem 0 0;font-size:3rem;font-weight:700;color:#3a3d42;letter-spacing:-.05rem}
+@keyframes bn{from{transform:translateY(-18rem)}to{transform:translateY(0)}}@keyframes sh{from{transform:scale(.45);opacity:.35}to{transform:scale(1);opacity:1}}@keyframes sp{to{transform:rotate(360deg)}}
+.row>span{flex:1;min-width:0}
+.wt{position:relative;height:8rem;border-radius:4rem;background:#e8eef6;overflow:hidden;margin-top:2rem}.wt.s{height:1.8rem;border-radius:1rem;margin-top:1.4rem}
+.wt .w{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8fd0ff,#3d9bff);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.wt .w:before,.wt .w:after{content:"";position:absolute;right:-5.2rem;top:50%;width:10.4rem;height:10.4rem;margin-top:-5.2rem;border-radius:42%;background:#e8eef6;animation:sp 3.4s linear infinite}
+.wt .w:after{background:rgba(232,238,246,.55);animation-duration:5.2s;animation-direction:reverse}
+.wt.s .w:before,.wt.s .w:after{right:-1.8rem;width:3.6rem;height:3.6rem;margin-top:-1.8rem}
+.wl{position:relative;display:flex;justify-content:space-between;align-items:center;height:100%;padding:0 3.6rem;font-size:2.8rem;color:#0d0d0d}.wl b{font-weight:800;font-size:3.2rem}
+.empty{margin:3rem .8rem 0;color:#74777d;font-size:2.6rem}
+</style></head><body><div id="app"><img class="wm" src="img/wm.jpg" alt=""><div class="pg" id="pg"></div><div id="ld"><div class="bw"><img class="bl" src="img/logo.png" alt=""></div><div class="sd"></div><p>Yeni məlumat yüklənir…</p></div>
+<nav id="nav">
+<button data-t="home"><img src="img/n_home.png" alt="">Ana Səhifə</button>
+<button data-t="stats"><img src="img/n_play.png" alt="">Matç</button>
+<button data-t="games"><img src="img/n_cup.png" alt="">Turnirlər</button>
+<button data-t="set"><img src="img/n_gear.png" alt="">Ayarlar</button></nav></div>
+<script>
+var AUTO=false,D={matches:[]},tab="home",scope="all",me=+(localStorage.getItem("team")||1),pg=document.getElementById("pg");
+var dash="–";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ms(){return scope==="all"?D.matches:D.matches.filter(function(m){return m.id===scope})}
+function nn(v){return v!=null&&!isNaN(v)}
+function sumF(a,f){var x=a.filter(nn);return x.length?x.reduce(function(s,v){return s+v},0):null}
+function agg(t){var M=ms(),T=function(m){return (m.teams||{})[t]||{}},O=function(m){return (m.teams||{})[3-t]||{}};
+ var ps=sumF(M.map(function(m){return T(m).passes})),ok=sumF(M.map(function(m){return T(m).passes_ok}));
+ var pos=M.map(function(m){return T(m).possession}).filter(nn);
+ var dr=M.map(function(m){return T(m).dribbles_won}).filter(nn),da=M.map(function(m){return T(m).dribbles}).filter(nn);
+ var w=M.filter(function(m){return nn(T(m).goals)&&nn(O(m).goals)}).filter(function(m){return T(m).goals>O(m).goals}).length;
+ var hasG=M.some(function(m){return nn(T(m).goals)&&nn(O(m).goals)});
+ return{n:M.length,acc:ps?Math.round(ok/ps*100):null,ps:ps,pos:pos.length?Math.round(pos.reduce(function(a,b){return a+b})/pos.length):null,
+  dist:sumF(M.map(function(m){return T(m).distance_km})),top:M.length?Math.max.apply(null,M.map(function(m){return T(m).top_speed_kmh||0})):null,
+  win:hasG?w:null,goals:sumF(M.map(function(m){return T(m).goals})),ast:sumF(M.map(function(m){return T(m).assists})),
+  dri:da.length&&sumF(da)?Math.round(sumF(dr)/sumF(da)*100):null,rate:(function(){var r=M.map(function(m){return T(m).rating}).filter(nn);return r.length?(r.reduce(function(a,b){return a+b})/r.length).toFixed(1):null})()};
+}
+function f(v,s){if(!nn(v))return dash;var t=String(v),d=(t.split(".")[1]||"").length;return '<span class="cu" data-v="'+t+'" data-d="'+d+'" data-s="'+esc(s||"")+'">'+t+(s||"")+'</span>'}
+function wtg(l,v,mx,s){var p=nn(v)&&mx?Math.max(0,Math.min(100,v/mx*100)):0;return '<div class="wt" data-p="'+p.toFixed(1)+'"><i class="w" style="width:0"></i><div class="wl"><span>'+l+'</span><b>'+f(v,s)+'</b></div></div>'}
+function wts(v,mx){var p=nn(v)&&mx?Math.max(0,Math.min(100,v/mx*100)):0;return '<div class="wt s" data-p="'+p.toFixed(1)+'"><i class="w" style="width:0"></i></div>'}
+function anim(){pg.querySelectorAll(".cu").forEach(function(e){var v=parseFloat(e.dataset.v),dc=+e.dataset.d||0,s=e.dataset.s||"",t0=null;e.textContent=(0).toFixed(dc)+s;
+  function st(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/1100),q=1-Math.pow(1-k,3);e.textContent=(v*q).toFixed(dc)+s;if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)});
+ requestAnimationFrame(function(){requestAnimationFrame(function(){pg.querySelectorAll(".wt").forEach(function(w){w.firstChild.style.width=w.dataset.p+"%"})})})}
+function head(){return '<div class="top"><div class="brand"><img src="img/logo.png" alt="">HaliSaha+</div><img src="img/avatar.png" alt=""></div>'}
+function sel(){var o='<option value="all">Bu mövsüm</option>'+D.matches.map(function(m){return '<option value="'+esc(m.id)+'"'+(scope===m.id?" selected":"")+'>'+esc(m.date||m.id)+'</option>'}).join("");
+ return '<div class="sel"><select id="sc">'+o+'</select></div>'}
+function card(i,v,l){v=typeof v==="number"?f(v):v;return '<div class="card"><img src="img/'+i+'.png" alt=""><div><b>'+v+'</b><span>'+l+'</span></div></div>'}
+function row(i,l,v,p){return '<button class="row" data-go="stats"><img src="img/'+i+'.png" alt=""><span><small>'+l+'</small><b>'+v+'</b>'+(nn(p)?wts(p,100):"")+'</span><img class="go" src="img/chev.png" alt=""></button>'}
+function render(){var a=agg(me),h="";
+ document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab)});
+ if(tab==="home"){
+  h=head()+'<div class="ttl"><div><h1>İstatistikləriniz</h1><p class="sub">Bu mövsümə aid ümumi göstəricilər</p></div>'+sel()+'</div>'+
+  '<div class="grid">'+card("i_ball",a.n,"Oyun")+card("i_cup",f(a.win),"Qələbə")+card("i_goal",f(a.goals),"Qol")+card("i_star",f(a.rate),"Orta Reytinq")+'</div>'+
+  '<div class="sec"><img src="img/i_bars.png" alt="">Əsas göstəricilər</div>'+
+  row("r_boot","Pas",f(a.acc,"%"),a.acc)+row("r_player","Çalım",f(a.dri,"%"),a.dri)+row("r_ball","Qol",f(a.goals))+row("r_hand","Asist",f(a.ast));
+  if(!D.matches.length)h+='<p class="empty">Hələ analiz edilmiş matç yoxdur. Video analiz olunanda rəqəmlər burada avtomatik görünəcək.</p>';
+ }else if(tab==="stats"){var b=agg(3-me);
+  var vm=scope==="all"?D.matches.slice().reverse().filter(function(m){return m.video_url})[0]:D.matches.filter(function(m){return m.id===scope})[0];
+  var vid=vm&&vm.video_url?'<div class="vwrap"><video id="vd" controls playsinline preload="metadata" src="'+esc(vm.video_url)+'"></video></div>':'<div class="box"><p class="mut" style="margin:0">'+(D.matches.length?"Bu matç üçün video yüklənməyib.":"Hələ matç yoxdur.")+'</p></div>';
+  h=head()+'<div class="ttl"><div><h1>Matç</h1><p class="sub">Videonu izlə, göstəricilərə bax</p></div>'+sel()+'</div>'+vid+
+  '<div class="box"><h3>Topa sahib olma</h3>'+wtg("Siz",a.pos,100,"%")+'<div class="kv" style="border:0;padding-bottom:0;margin-top:1rem"><span>Rəqib</span><b>'+f(b.pos,"%")+'</b></div></div>'+
+  '<div class="box"><h3>Komandanız</h3>'+wtg("Pas",a.ps,Math.max(a.ps||0,b.ps||0,1))+wtg("Dəqiq pas",a.acc,100,"%")+wtg("Orta məsafə (oyunçu)",nn(a.dist)?+a.dist.toFixed(1):null,12," km")+wtg("Maks. sürət",nn(a.top)?+a.top.toFixed(1):null,36," km/s")+'</div>'+
+  '<div class="box"><h3>Rəqib</h3>'+[["Pas",f(b.ps)],["Dəqiq pas",f(b.acc,"%")]].map(function(r){return '<div class="kv"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")+'</div>';
+ }else if(tab==="games"){
+  h=head()+'<div class="ttl"><div><h1>Matçlar</h1><p class="sub">Analiz edilmiş videolar</p></div></div>'+
+  (D.matches.length?D.matches.slice().reverse().map(function(m){var t=(m.teams||{})[me]||{};return '<button class="row" data-m="'+esc(m.id)+'" style="margin-top:2.4rem"><span><small>'+esc(m.date||"")+'</small><b>'+f(t.passes)+' pas</b></span><img class="go" src="img/chev.png" alt=""></button>'}).join(""):'<p class="empty">Hələ matç yoxdur.</p>');
+ }else{
+  h=head()+'<div class="ttl"><div><h1>Ayarlar</h1></div></div><div class="box"><h3>Mənim komandam</h3><p class="mut" style="margin:0">Videoda forması birinci tapılan komanda 1 olur.</p><div class="seg"><button data-me="1" class="'+(me===1?"on":"")+'">Komanda 1</button><button data-me="2" class="'+(me===2?"on":"")+'">Komanda 2</button></div></div>'+
+  '<div class="box"><h3>Məlumat</h3><div class="kv" style="border:0"><span>Matç sayı</span><b>'+D.matches.length+'</b></div><div class="kv"><span>Son yenilənmə</span><b style="font-size:2.4rem">'+(D.updated?esc(D.updated.slice(0,16).replace("T"," ")):dash)+'</b></div><div class="kv"><span>Bağlantı</span><b style="font-size:2.4rem">'+esc(net)+'</b></div><div class="seg"><button data-ref="1">Yenilə</button></div></div>';
+ }
+ pg.innerHTML=h;
+ var vd=document.getElementById("vd");if(vd&&AUTO){var pr=vd.play();if(pr&&pr.catch)pr.catch(function(){})}AUTO=false;
+ var s=document.getElementById("sc");if(s)s.onchange=function(){scope=s.value;render()};
+ pg.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){tab=b.dataset.go;render()}});
+ pg.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){scope=b.dataset.m;tab="stats";AUTO=true;render()}});
+ pg.querySelectorAll("[data-ref]").forEach(function(b){b.onclick=function(){if(window.Android&&Android.refresh){net="Yoxlanılır…";render();Android.refresh()}}}) ;
+ pg.querySelectorAll("[data-me]").forEach(function(b){b.onclick=function(){me=+b.dataset.me;try{localStorage.setItem("team",me)}catch(e){}render()}});
+ anim();
+}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){tab=b.dataset.t;AUTO=tab==="stats";scrollTo(0,0);render()}});
+var net="Gözlənilir…",last="",nat=false;
+var busy=false,pend=null,ld=document.getElementById("ld");
+function apply(d){if(!(d&&d.matches))return;var x=JSON.stringify(d);if(x===last)return;last=x;
+ var sig=(d.updated||"")+"|"+d.matches.length,seen=null;try{seen=localStorage.getItem("seen")}catch(e){}
+ if(busy){pend=d;return}
+ if(!d.matches.length||sig===seen){D=d;render();return}
+ busy=true;ld.classList.add("on");
+ setTimeout(function(){var z=pend||d;pend=null;D=z;try{localStorage.setItem("seen",(z.updated||"")+"|"+z.matches.length)}catch(e){}render();ld.classList.remove("on");busy=false},2000)}
+window.__setData=function(t,st){try{nat=true;net=st||"OK";apply(JSON.parse(t));if(tab==="set")render()}catch(e){net="Xəta: "+e.message;if(tab==="set")render()}};
+window.__setNet=function(m){nat=true;net=m;if(tab==="set")render()};
+function local(){fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(apply).catch(function(){})}
+function load(){if(nat)return;local()}
+render();load();document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script></body></html>
